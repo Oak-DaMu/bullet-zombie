@@ -1,0 +1,21 @@
+root ::= "{" ws "\"camera\"" ws ":" ws camera-object ws "," ws "\"objects\"" ws ":" ws "[" ws object (ws "," ws object)* ws "]" ws "}"
+
+camera-object ::= "{" ws "\"position\"" ws ":" ws "[" ws number ws "," ws number ws "," ws number ws "]" ws "}"
+
+object ::= "{" ws "\"id\"" ws ":" ws string ws "," ws "\"type\"" ws ":" ws string ws "," ws "\"state\"" ws ":" ws state ws "," ws "\"color_temperature_k\"" ws ":" ws number ws "," ws "\"relation\"" ws ":" ws relation ws "}"
+
+relation ::= "{" ws "\"anchor_id\"" ws ":" ws string ws "," ws "\"direction\"" ws ":" ws direction ws "," ws "\"distance_m\"" ws ":" ws number ws "}"
+
+state ::= "\"on\"" | "\"off\""
+
+direction ::= "\"left\"" | "\"right\"" | "\"front\"" | "\"back\"" | "\"above\"" | "\"below\""
+
+string ::= "\"" char* "\""
+
+char ::= [^"\\] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+
+number ::= "-"? int ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+
+int ::= "0" | [1-9] [0-9]*
+
+ws ::= [ \t\n]*

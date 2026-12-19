@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "default",
+      "toolchainFile": "path/your_vcpkg_master/vcpkg.cmake"
+    }
+  ]
+}
